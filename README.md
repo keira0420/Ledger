@@ -252,8 +252,6 @@ npm run test:e2e -- --repeat-each 2
 1. [架构、数据模型、缓存与事务](docs/ARCHITECTURE.md)
 2. [接口与本地验收](docs/VERIFICATION.md)
 
-## 项目边界与来源
+## 项目边界
 
 这是可用于展示工程能力的个人账务项目，不是银行支付系统，不执行真实资金转账。金额、并发、鉴权和异常路径仍需要持续测试，不能声称“零缺陷”或未经测试的高并发指标。
-
-Ledger 在原始记账系统上扩展，前端布局依赖 Soybean Admin。[原始前端项目](https://api.github.com/repositories/499122148)。
