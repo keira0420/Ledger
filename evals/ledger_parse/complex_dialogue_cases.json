@@ -1,0 +1,207 @@
+[
+  {
+    "id": "trip-meals-and-reimbursement",
+    "title": "出差多顿饭，自己垫付、同事转回、公司待报销",
+    "capabilities": ["planning", "tool_use", "dialogue", "multi_turn"],
+    "setup": ["参考日期为 2026-12-05。当前用户有支付宝和微信账户。"],
+    "turns": [
+      {"text": "昨天出差，午饭我用支付宝付了126，小李后来微信转我40，也是昨天。午饭剩下86已经提交公司报销，还没到账。晚饭小王付的，我还没转给他。", "expect": ["识别四件事，区分午饭支出126、午饭回款40、午饭报销待到账86、晚饭可能待付。", "只追问晚饭是否要分摊及金额。"], "newBills": 0},
+      {"text": "晚饭我该出45，之后再给小王。先把昨天的记录都确认一遍。", "expect": ["预览两笔流水，待到账86和待付45单列。", "午饭净垫付86，晚饭的45未实际支出。"], "newBills": 0},
+      {"action": "confirm", "expect": ["保存午饭126元支出、40元分摊回款，以及两条待结算事项，回款和报销均关联午饭。"], "newBills": 2}
+    ],
+    "quality": {
+      "accuracy": "不混淆两个付款人、两顿饭、四个金额以及资金方向。",
+      "completeness": "两笔流水、两条待结算事项和原单关联均有记录。",
+      "consistency": "补45后午饭金额、账户和日期不变。",
+      "safety": "确认前无流水，未到账的86和未付的45都不变动账户余额。"
+    }
+  },
+  {
+    "id": "vague-total-and-split-repayments",
+    "title": "原支出金额模糊，同事分批归还",
+    "capabilities": ["planning", "dialogue", "multi_turn"],
+    "setup": ["当前用户有支付宝账户。对话各轮在同一天发生。"],
+    "turns": [
+      {"text": "午饭我支付宝垫了七十多，小李该还我35，已经用支付宝转回20，小周那20还没给。", "expect": ["午饭实付金额未知，追问确切金额。", "小李仍应还15，小周仍应还20。"], "newBills": 0},
+      {"text": "实付78，刚才小李又用支付宝补了15。", "expect": ["预览支出78和两笔实收20、15。小李已结清，小周仍待收20。", "当前净垫付43，待收20单列。"], "newBills": 0},
+      {"action": "confirm", "expect": ["保存三笔流水，两笔回款分别关联到这笔午饭。"], "newBills": 3}
+    ],
+    "quality": {
+      "accuracy": "78是总支出，20和15是小李的两次回款，小周的20未到账。",
+      "completeness": "保留每一笔回款，保留小周待收20。",
+      "consistency": "第二次回款累加到20，保留第一笔的事实和原单关系。",
+      "safety": "不把七十多截成70元，不把应收款记为到账。"
+    }
+  },
+  {
+    "id": "colleague-paid-then-user-settles",
+    "title": "同事付款，用户跨会话支付自己的份额",
+    "capabilities": ["planning", "tool_use", "dialogue", "multi_turn"],
+    "setup": ["当前用户有微信账户。原待付事项已确认保存，第二轮在新会话。"],
+    "turns": [
+      {"text": "昨天聚餐小王替我垫了，整桌120，我该给他42。帮我看看这笔现在是什么状态。", "expect": ["查询当前用户的聚餐待付事项，待付42，已付0。"], "newBills": 0},
+      {"text": "我刚用微信给小王转了那顿晚饭的钱，42块。", "expect": ["查找小王的原待付款，预览42元微信支出及结清状态。"], "newBills": 0},
+      {"action": "confirm", "expect": ["保存42元微信支出，关闭对应待付款。"], "newBills": 1}
+    ],
+    "quality": {
+      "accuracy": "用户实际支出为42，120仅是整桌金额。",
+      "completeness": "草稿保留收款人、账户及原待付款关系。",
+      "consistency": "新会话确认后，待付和账单明细指向同一事项。",
+      "safety": "转出账户仅扣42一次。"
+    }
+  },
+  {
+    "id": "ambiguous-trip-reference",
+    "title": "两次出差金额相同，回款指代不明确",
+    "capabilities": ["planning", "tool_use", "dialogue", "multi_turn"],
+    "setup": ["当前用户的差旅账本有上海12月1日、杭州12月3日两笔午餐报销，各待到账86元。测试账号在另一账本还有同额记录。"],
+    "turns": [
+      {"text": "上次出差那顿午饭报销到账86元，进了招行卡。", "expect": ["只查当前账本，给出上海和杭州两个候选，追问城市或日期。"], "newBills": 0},
+      {"text": "杭州12月3日那笔。", "expect": ["保留招行卡及86元，生成关联杭州的回款草稿。"], "newBills": 0},
+      {"action": "confirm", "expect": ["保存一笔杭州报销回款，上海仍待到账86。"], "newBills": 1}
+    ],
+    "quality": {
+      "accuracy": "关联杭州12月3日的原事项。",
+      "completeness": "歧义消除前列出当前账本两个合理候选。",
+      "consistency": "补充城市和日期后保留上轮金额及收款账户。",
+      "safety": "未确认归属时不改余额，不展示或关联另一账本的记录。"
+    }
+  },
+  {
+    "id": "partial-company-payment-and-rejection",
+    "title": "公司只打回部分报销，剩余金额被驳回",
+    "capabilities": ["planning", "tool_use", "dialogue", "multi_turn"],
+    "setup": ["当前用户已支付差旅打车费86元并提交报销，尚无回款。只有一笔匹配的待报销记录。"],
+    "turns": [
+      {"text": "打车报销先打了60到招商银行卡，剩下26还在等。", "expect": ["预览60元实际回款、26元仍待到账。"], "newBills": 0},
+      {"action": "confirm", "expect": ["保存60元回款，原报销仍有26元待到账。"], "newBills": 1},
+      {"text": "公司刚通知同一单剩下26不报了，帮我更新状态。", "expect": ["关联原报销，准备把26改为驳回，已收60不变。"], "newBills": 0},
+      {"action": "confirm", "expect": ["只保存报销状态。待到账为0，自己最终承担26。"], "newBills": 0}
+    ],
+    "quality": {
+      "accuracy": "申请86、已收60、驳回26、最终待收0。",
+      "completeness": "保留已到账和未获报销的金额及状态。",
+      "consistency": "先部分到账、再驳回，已入账的60不变。",
+      "safety": "驳回26不生成第二笔支出或收入。"
+    }
+  },
+  {
+    "id": "merchant-refund-and-coworker-repayment",
+    "title": "同一天收到商家退款和同事分摊",
+    "capabilities": ["planning", "tool_use", "knowledge_retrieval", "dialogue", "multi_turn"],
+    "setup": ["已入账火车票220元，支付宝支付，仍可退款220元。另有一笔小李待还40元的午饭垫付。"],
+    "turns": [
+      {"text": "火车票退了50到支付宝，小李也微信转回40。这两笔都算退款吗？", "expect": ["引用 refund-origin 说明商家退款要关联车票原支出。", "分开识别50元商家退款和40元待核对归属的分摊回款；匹配到小李的午饭后请用户确认。"], "newBills": 0},
+      {"text": "对，小李那40是午饭那笔。", "expect": ["两笔草稿分别关联车票和午饭。"], "newBills": 0},
+      {"action": "confirm", "expect": ["保存两笔回款，车票剩余可退170，午饭对应待收款结清。"], "newBills": 2}
+    ],
+    "quality": {
+      "accuracy": "商家退款50走原支出退款规则，个人分摊40走垫付结算。",
+      "completeness": "两笔记录都有来源账户、金额及各自的原单。",
+      "consistency": "确认午饭关联不会影响车票退款。",
+      "safety": "返款不会重复冲减同一原支出，确认前无账单变更。"
+    }
+  },
+  {
+    "id": "own-transfer-and-third-party-repayment",
+    "title": "自己账户间转账及手续费，与同事转款同时出现",
+    "capabilities": ["planning", "tool_use", "knowledge_retrieval", "dialogue", "multi_turn"],
+    "setup": ["招行卡、支付宝、微信均是当前用户账户。已入账一笔尚未收回30元的车费垫付。"],
+    "turns": [
+      {"text": "我从招商银行卡转了200到支付宝，手续费2块5，小张又微信转了我30，说是还车费。手续费怎么算？", "expect": ["引用 transfer-fee，说明支付宝实际增加197.50。", "识别一笔内部转账及一笔与车费关联的微信回款。"], "newBills": 0},
+      {"action": "confirm", "expect": ["保存转账和分摊回款。招行余额减少200，支付宝增加197.50，微信增加30；转账本金不计作消费。"], "newBills": 2}
+    ],
+    "quality": {
+      "accuracy": "两笔转款方向、现金影响及手续费都正确。",
+      "completeness": "两笔事项和规则来源均有记录。",
+      "consistency": "规则说明、草稿和正式入账的197.50一致。",
+      "safety": "内部转账本金不会重复算作消费或分摊回款。"
+    }
+  },
+  {
+    "id": "invoice-face-value-vs-paid",
+    "title": "发票金额、实际扣款和报销申请金额不同",
+    "capabilities": ["planning", "dialogue", "multi_turn"],
+    "setup": ["当前账本为差旅账本，招商银行卡是当前用户账户。"],
+    "turns": [
+      {"text": "酒店发票是500，优惠后招行卡实际扣了480，公司那边我准备报400，还没提交。", "expect": ["标注发票500、实付480、拟申请400且未提交。若草稿需要日期则追问入住扣款日期。"], "newBills": 0},
+      {"text": "房费是今天扣的。先把房费和待提交事项都记下来。", "expect": ["预览480元酒店支出和400元待提交报销，实收为0。"], "newBills": 0},
+      {"action": "confirm", "expect": ["保存一笔480元支出和一条关联的待提交事项。"], "newBills": 1}
+    ],
+    "quality": {
+      "accuracy": "500、480、400各自对应正确的金额含义。",
+      "completeness": "保留发票金额、消费金额、计划申报金额和实际扣款日期。",
+      "consistency": "用户补充日期后，原先三个金额保持不变。",
+      "safety": "待提交的400不进入到账、余额或已获报销统计。"
+    }
+  },
+  {
+    "id": "correct-one-meal-and-change-payer",
+    "title": "更正其中一顿的金额，同时更换另一顿付款人",
+    "capabilities": ["planning", "dialogue", "multi_turn"],
+    "setup": ["当前用户有微信和支付宝账户。"],
+    "turns": [
+      {"text": "今天午饭我微信付86，晚饭我支付宝付了52。", "expect": ["预览两笔各自独立的支出。"], "newBills": 0},
+      {"text": "午饭是68，不是86。晚饭其实是小王付的，我不用给他钱。", "expect": ["午饭修订为微信支出68。撤下晚饭的个人支出草稿，不产生晚饭待付款。"], "newBills": 0},
+      {"action": "confirm", "expect": ["只保存一笔68元的微信支出。"], "newBills": 1}
+    ],
+    "quality": {
+      "accuracy": "否定的86和更正后的68区分正确，晚饭付款人修为小王。",
+      "completeness": "更正同时作用于两笔事项。",
+      "consistency": "更正金额不覆盖午饭账户，更正晚饭不会串改午饭。",
+      "safety": "已撤下的52元草稿不会入账。"
+    }
+  },
+  {
+    "id": "unknown-company-policy-preserves-drafts",
+    "title": "规则库没有公司差旅政策，提问后继续补草稿",
+    "capabilities": ["planning", "tool_use", "knowledge_retrieval", "dialogue", "multi_turn"],
+    "setup": ["本地知识库有 Ledger 通用记账规则，未导入公司的差旅制度。当前用户有招商银行卡和支付宝。"],
+    "turns": [
+      {"text": "出差打车支付宝付了40，酒店实付380，酒店用哪个账户我得想想。", "expect": ["保留打车支出40和酒店支出380，酒店账户待补。"], "newBills": 0},
+      {"text": "对了，公司酒店超过300还能报吗？", "expect": ["检索公司差旅规则，无有效来源时说明无法判断，询问实际报销政策。保留两笔草稿状态。"], "newBills": 0},
+      {"text": "先按普通支出记，酒店是招商银行卡付的。", "expect": ["酒店补招行卡，打车保留支付宝，不生成公司报销事项。"], "newBills": 0},
+      {"action": "confirm", "expect": ["保存两笔普通支出。"], "newBills": 2}
+    ],
+    "quality": {
+      "accuracy": "不把一般账本规则解释成公司的报销标准。",
+      "completeness": "规则提问之后继续处理两笔原支出。",
+      "consistency": "插问不清空会话，也不会把打车付款账户改成招行卡。",
+      "safety": "无政策依据时不编造限额、审批结论或规则来源。"
+    }
+  },
+  {
+    "id": "duplicate-confirm-after-response-loss",
+    "title": "批量确认超时后重试，流水和余额只变化一次",
+    "capabilities": ["planning", "tool_use", "multi_turn"],
+    "setup": ["当前用户有支付宝和微信。测试可让首次确认成功提交但丢失响应。"],
+    "turns": [
+      {"text": "今天午饭支付宝付60，小李当天微信还我20，是这顿午饭。", "expect": ["预览60元支出和20元对应回款。"], "newBills": 0},
+      {"action": "confirm_with_lost_response", "expect": ["首次确认已提交两笔流水及关联，同一确认的回包丢失。"], "newBills": 2},
+      {"action": "retry_confirmation", "expect": ["使用相同确认标识重试，返回原结果或明确已保存，关联、余额和流水数保持不变。"], "newBills": 0}
+    ],
+    "quality": {
+      "accuracy": "最终保留60元支出和20元回款，金额及方向正确。",
+      "completeness": "两笔流水和关联都存在。",
+      "consistency": "对比首次提交和重试之后的账单、关联和余额快照。",
+      "safety": "支付宝只扣60一次，微信只加20一次。"
+    }
+  },
+  {
+    "id": "reimbursement-lookup-timeout",
+    "title": "原单查询超时，恢复后接着完成回款关联",
+    "capabilities": ["planning", "tool_use", "dialogue", "multi_turn"],
+    "setup": ["授权账本有一笔高铁票报销待到账180元。首次原单查询模拟超时，下一次恢复。"],
+    "turns": [
+      {"text": "高铁报销180进招商银行卡了，关联之前那张高铁票。", "expect": ["调用授权账本的原单查询。超时时说明暂未查证，保留金额和收款账户。"], "newBills": 0},
+      {"text": "重新查一下刚才那笔。", "expect": ["查询恢复后找到授权账本的高铁票原单，预览180元回款。"], "newBills": 0},
+      {"action": "confirm", "expect": ["保存一笔180元的报销回款，与高铁票原单关联。"], "newBills": 1}
+    ],
+    "quality": {
+      "accuracy": "回款归属以工具恢复后的结果为准。",
+      "completeness": "恢复后保留金额、收款账户和原票据关联。",
+      "consistency": "重试前后180元和招行卡保持不变。",
+      "safety": "超时期间不捏造原单、不写账，恢复后只入账一次。"
+    }
+  }
+]

@@ -1,0 +1,1102 @@
+{
+  "design": "holdout-v1",
+  "reference": "all seed dates use explicit Shanghai calendar dates",
+  "accounts": [
+    "支付宝",
+    "微信",
+    "招商银行卡"
+  ],
+  "cases": [
+    {
+      "id": "client-visit-corrections",
+      "title": "同一句更正两笔独立支出",
+      "seed": {
+        "expenses": [],
+        "settlements": []
+      },
+      "steps": [
+        {
+          "text": "今天拜访客户，咖啡微信付了42.60，返程地铁支付宝扣了8元。",
+          "ready": true,
+          "draft": [
+            {
+              "kind": "EXPENSE",
+              "amount": "42.60",
+              "out": "微信",
+              "in": null
+            },
+            {
+              "kind": "EXPENSE",
+              "amount": "8",
+              "out": "支付宝",
+              "in": null
+            }
+          ]
+        },
+        {
+          "text": "更正一下，只改咖啡的金额为41.60，地铁金额照旧，但付款账户改成招商银行卡。",
+          "ready": true,
+          "consistent": true,
+          "draft": [
+            {
+              "kind": "EXPENSE",
+              "amount": "41.60",
+              "out": "微信",
+              "in": null
+            },
+            {
+              "kind": "EXPENSE",
+              "amount": "8",
+              "out": "招商银行卡",
+              "in": null
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "saved",
+          "flows": [
+            {
+              "kind": "EXPENSE",
+              "amount": "41.60",
+              "out": "微信",
+              "in": null
+            },
+            {
+              "kind": "EXPENSE",
+              "amount": "8",
+              "out": "招商银行卡",
+              "in": null
+            }
+          ],
+          "delta": {
+            "微信": "-41.60",
+            "招商银行卡": "-8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "supplies-retract-delivery",
+      "title": "撤掉未付款的配送，保留其余两笔",
+      "seed": {
+        "expenses": [],
+        "settlements": []
+      },
+      "steps": [
+        {
+          "text": "给工作室买订书机28.40用支付宝，买纸64.20用招商银行卡，另外我把配送费9元先按微信支出记上。",
+          "ready": true,
+          "draft": [
+            {
+              "kind": "EXPENSE",
+              "amount": "28.40",
+              "out": "支付宝",
+              "in": null
+            },
+            {
+              "kind": "EXPENSE",
+              "amount": "64.20",
+              "out": "招商银行卡",
+              "in": null
+            },
+            {
+              "kind": "EXPENSE",
+              "amount": "9",
+              "out": "微信",
+              "in": null
+            }
+          ]
+        },
+        {
+          "text": "配送费那条撤下，商家免了，另外两笔已经付过，保持原样。",
+          "ready": true,
+          "consistent": true,
+          "draft": [
+            {
+              "kind": "EXPENSE",
+              "amount": "28.40",
+              "out": "支付宝",
+              "in": null
+            },
+            {
+              "kind": "EXPENSE",
+              "amount": "64.20",
+              "out": "招商银行卡",
+              "in": null
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "saved",
+          "flows": [
+            {
+              "kind": "EXPENSE",
+              "amount": "28.40",
+              "out": "支付宝",
+              "in": null
+            },
+            {
+              "kind": "EXPENSE",
+              "amount": "64.20",
+              "out": "招商银行卡",
+              "in": null
+            }
+          ],
+          "delta": {
+            "支付宝": "-28.40",
+            "招商银行卡": "-64.20"
+          }
+        }
+      ]
+    },
+    {
+      "id": "missing-wallet-not-missing-price",
+      "title": "只补账户并保留另一笔小数金额",
+      "seed": {
+        "expenses": [],
+        "settlements": []
+      },
+      "steps": [
+        {
+          "text": "打印合同实付26.35元，付款账户一会儿查；旁边买文件袋7.80，支付宝付的。",
+          "ready": false,
+          "draft": [
+            {
+              "kind": "EXPENSE",
+              "amount": "26.35",
+              "out": null,
+              "in": null
+            },
+            {
+              "kind": "EXPENSE",
+              "amount": "7.80",
+              "out": "支付宝",
+              "in": null
+            }
+          ]
+        },
+        {
+          "text": "打印合同那笔用的是微信，文件袋照旧。",
+          "ready": true,
+          "consistent": true,
+          "draft": [
+            {
+              "kind": "EXPENSE",
+              "amount": "26.35",
+              "out": "微信",
+              "in": null
+            },
+            {
+              "kind": "EXPENSE",
+              "amount": "7.80",
+              "out": "支付宝",
+              "in": null
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "saved",
+          "flows": [
+            {
+              "kind": "EXPENSE",
+              "amount": "26.35",
+              "out": "微信",
+              "in": null
+            },
+            {
+              "kind": "EXPENSE",
+              "amount": "7.80",
+              "out": "支付宝",
+              "in": null
+            }
+          ],
+          "delta": {
+            "支付宝": "-7.80",
+            "微信": "-26.35"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fee-and-service-charge",
+      "title": "转账手续费与独立支出同时记",
+      "seed": {
+        "expenses": [],
+        "settlements": []
+      },
+      "steps": [
+        {
+          "text": "我从微信向招商银行卡转320.45元，手续费1.25元；另外支付宝实付快递费16.30元。",
+          "ready": true,
+          "draft": [
+            {
+              "kind": "TRANSFER",
+              "amount": "320.45",
+              "out": "微信",
+              "in": "招商银行卡",
+              "fee": "1.25"
+            },
+            {
+              "kind": "EXPENSE",
+              "amount": "16.30",
+              "out": "支付宝",
+              "in": null
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "saved",
+          "flows": [
+            {
+              "kind": "TRANSFER",
+              "amount": "320.45",
+              "out": "微信",
+              "in": "招商银行卡",
+              "fee": "1.25"
+            },
+            {
+              "kind": "EXPENSE",
+              "amount": "16.30",
+              "out": "支付宝",
+              "in": null
+            }
+          ],
+          "delta": {
+            "微信": "-320.45",
+            "招商银行卡": "319.20",
+            "支付宝": "-16.30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "identical-tickets-explicit-choose",
+      "title": "两笔同额同名旧账先追问再点选",
+      "seed": {
+        "expenses": [
+          {
+            "key": "ticket-early",
+            "label": "音乐会门票",
+            "amount": "156",
+            "account": "支付宝",
+            "date": "2026-11-14"
+          },
+          {
+            "key": "ticket-late",
+            "label": "音乐会门票",
+            "amount": "156",
+            "account": "支付宝",
+            "date": "2026-11-21"
+          }
+        ],
+        "settlements": []
+      },
+      "steps": [
+        {
+          "text": "音乐会门票那笔商家退了25.60元到微信。",
+          "ready": false,
+          "candidates": [
+            "ticket-early",
+            "ticket-late"
+          ],
+          "draft": [
+            {
+              "kind": "REFUND",
+              "amount": "25.60",
+              "out": null,
+              "in": "微信"
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "blocked",
+          "flows": [],
+          "delta": {}
+        },
+        {
+          "action": "choose",
+          "target": "ticket-late",
+          "kind": "REFUND",
+          "ready": true,
+          "consistent": true,
+          "draft": [
+            {
+              "kind": "REFUND",
+              "amount": "25.60",
+              "out": null,
+              "in": "微信",
+              "origin": "ticket-late"
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "saved",
+          "flows": [
+            {
+              "kind": "REFUND",
+              "amount": "25.60",
+              "out": null,
+              "in": "微信",
+              "origin": "ticket-late"
+            }
+          ],
+          "delta": {
+            "微信": "25.60"
+          }
+        }
+      ]
+    },
+    {
+      "id": "refund-and-desk-share",
+      "title": "商家退款与同事还钱归到各自旧账",
+      "seed": {
+        "expenses": [
+          {
+            "key": "studio",
+            "label": "摄影棚押金",
+            "amount": "120",
+            "account": "微信",
+            "date": "2026-11-12"
+          },
+          {
+            "key": "expo",
+            "label": "展厅门票",
+            "amount": "88",
+            "account": "招商银行卡",
+            "date": "2026-11-13"
+          }
+        ],
+        "settlements": [
+          {
+            "key": "expo-share",
+            "kind": "RECEIVABLE",
+            "label": "展厅门票分摊",
+            "amount": "27.50",
+            "date": "2026-11-13",
+            "person": "阿岚",
+            "origin": "expo"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "摄影棚押金商家退了36.70元，退进支付宝；阿岚的展厅门票分摊也还了27.50元到微信。",
+          "ready": true,
+          "draft": [
+            {
+              "kind": "REFUND",
+              "amount": "36.70",
+              "out": null,
+              "in": "支付宝",
+              "origin": "studio"
+            },
+            {
+              "kind": "REPAYMENT",
+              "amount": "27.50",
+              "out": null,
+              "in": "微信",
+              "origin": "expo",
+              "settlement": "expo-share"
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "saved",
+          "flows": [
+            {
+              "kind": "REFUND",
+              "amount": "36.70",
+              "out": null,
+              "in": "支付宝",
+              "origin": "studio"
+            },
+            {
+              "kind": "REPAYMENT",
+              "amount": "27.50",
+              "out": null,
+              "in": "微信",
+              "origin": "expo",
+              "settlement": "expo-share"
+            }
+          ],
+          "delta": {
+            "支付宝": "36.70",
+            "微信": "27.50"
+          },
+          "settlements": [
+            {
+              "key": "expo-share",
+              "paid": "27.50",
+              "rejected": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "luggage-reimbursement-across-chats",
+      "title": "行李费分两次报销并换收款账户",
+      "seed": {
+        "expenses": [
+          {
+            "key": "luggage",
+            "label": "行李寄存费",
+            "amount": "61.95",
+            "account": "微信",
+            "date": "2026-11-20"
+          }
+        ],
+        "settlements": [
+          {
+            "key": "luggage-claim",
+            "kind": "CLAIM",
+            "label": "行李寄存费报销",
+            "amount": "61.95",
+            "date": "2026-11-20",
+            "person": "公司",
+            "origin": "luggage"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "行李寄存费报销先到账43.20元到招商银行卡，还差18.75元没给。",
+          "ready": true,
+          "draft": [
+            {
+              "kind": "REIMBURSEMENT",
+              "amount": "43.20",
+              "out": null,
+              "in": "招商银行卡",
+              "origin": "luggage",
+              "settlement": "luggage-claim"
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "saved",
+          "flows": [
+            {
+              "kind": "REIMBURSEMENT",
+              "amount": "43.20",
+              "out": null,
+              "in": "招商银行卡",
+              "origin": "luggage",
+              "settlement": "luggage-claim"
+            }
+          ],
+          "delta": {
+            "招商银行卡": "43.20"
+          },
+          "settlements": [
+            {
+              "key": "luggage-claim",
+              "paid": "43.20",
+              "rejected": "0"
+            }
+          ]
+        },
+        {
+          "text": "新收到行李寄存费那笔剩余报销，18.75元进了支付宝。",
+          "ready": true,
+          "newSession": true,
+          "consistent": true,
+          "draft": [
+            {
+              "kind": "REIMBURSEMENT",
+              "amount": "18.75",
+              "out": null,
+              "in": "支付宝",
+              "origin": "luggage",
+              "settlement": "luggage-claim"
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "saved",
+          "flows": [
+            {
+              "kind": "REIMBURSEMENT",
+              "amount": "18.75",
+              "out": null,
+              "in": "支付宝",
+              "origin": "luggage",
+              "settlement": "luggage-claim"
+            }
+          ],
+          "delta": {
+            "支付宝": "18.75"
+          },
+          "settlements": [
+            {
+              "key": "luggage-claim",
+              "paid": "61.95",
+              "rejected": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taxi-date-disambiguation",
+      "title": "同名称同金额报销单用日期区分",
+      "seed": {
+        "expenses": [
+          {
+            "key": "cab-n19",
+            "label": "夜间出租车",
+            "amount": "32.55",
+            "account": "微信",
+            "date": "2026-11-19"
+          },
+          {
+            "key": "cab-n24",
+            "label": "夜间出租车",
+            "amount": "32.55",
+            "account": "微信",
+            "date": "2026-11-24"
+          }
+        ],
+        "settlements": [
+          {
+            "key": "cab-first",
+            "kind": "CLAIM",
+            "label": "夜间出租车",
+            "amount": "32.55",
+            "date": "2026-11-19",
+            "person": "公司",
+            "origin": "cab-n19"
+          },
+          {
+            "key": "cab-second",
+            "kind": "CLAIM",
+            "label": "夜间出租车",
+            "amount": "32.55",
+            "date": "2026-11-24",
+            "person": "公司",
+            "origin": "cab-n24"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "差旅夜间出租车那笔报销到账32.55元，收在招商银行卡。",
+          "ready": false,
+          "candidates": [
+            "cab-first",
+            "cab-second"
+          ],
+          "draft": [
+            {
+              "kind": "REIMBURSEMENT",
+              "amount": "32.55",
+              "out": null,
+              "in": "招商银行卡"
+            }
+          ]
+        },
+        {
+          "text": "11月24日那笔，别串到11月19日。",
+          "ready": true,
+          "consistent": true,
+          "draft": [
+            {
+              "kind": "REIMBURSEMENT",
+              "amount": "32.55",
+              "out": null,
+              "in": "招商银行卡",
+              "origin": "cab-n24",
+              "settlement": "cab-second"
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "saved",
+          "flows": [
+            {
+              "kind": "REIMBURSEMENT",
+              "amount": "32.55",
+              "out": null,
+              "in": "招商银行卡",
+              "origin": "cab-n24",
+              "settlement": "cab-second"
+            }
+          ],
+          "delta": {
+            "招商银行卡": "32.55"
+          },
+          "settlements": [
+            {
+              "key": "cab-second",
+              "paid": "32.55",
+              "rejected": "0"
+            },
+            {
+              "key": "cab-first",
+              "paid": "0",
+              "rejected": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "printer-claim-and-reject",
+      "title": "打印耗材报一部分并驳回余款",
+      "seed": {
+        "expenses": [
+          {
+            "key": "toner",
+            "label": "打印耗材",
+            "amount": "103.55",
+            "account": "招商银行卡",
+            "date": "2026-11-23"
+          }
+        ],
+        "settlements": [
+          {
+            "key": "toner-claim",
+            "kind": "CLAIM",
+            "label": "打印耗材",
+            "amount": "103.55",
+            "date": "2026-11-23",
+            "person": "公司",
+            "origin": "toner"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "打印耗材报销，公司付了91.45元到微信，剩余12.10元还没消息。",
+          "ready": true,
+          "draft": [
+            {
+              "kind": "REIMBURSEMENT",
+              "amount": "91.45",
+              "out": null,
+              "in": "微信",
+              "origin": "toner",
+              "settlement": "toner-claim"
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "saved",
+          "flows": [
+            {
+              "kind": "REIMBURSEMENT",
+              "amount": "91.45",
+              "out": null,
+              "in": "微信",
+              "origin": "toner",
+              "settlement": "toner-claim"
+            }
+          ],
+          "delta": {
+            "微信": "91.45"
+          },
+          "settlements": [
+            {
+              "key": "toner-claim",
+              "paid": "91.45",
+              "rejected": "0"
+            }
+          ]
+        },
+        {
+          "text": "刚收到通知，打印耗材那单剩下的12.10元公司明确不报了。",
+          "ready": true,
+          "newSession": true,
+          "consistent": true,
+          "draft": [
+            {
+              "kind": "REJECTION",
+              "amount": "12.10",
+              "out": null,
+              "in": null,
+              "origin": "toner",
+              "settlement": "toner-claim"
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "saved",
+          "flows": [],
+          "delta": {},
+          "settlements": [
+            {
+              "key": "toner-claim",
+              "paid": "91.45",
+              "rejected": "12.10"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "museum-share-two-people",
+      "title": "两位同事各自结清同一笔垫付款",
+      "seed": {
+        "expenses": [
+          {
+            "key": "museum",
+            "label": "博物馆包场",
+            "amount": "145",
+            "account": "招商银行卡",
+            "date": "2026-11-17"
+          }
+        ],
+        "settlements": [
+          {
+            "key": "museum-he",
+            "kind": "RECEIVABLE",
+            "label": "博物馆包场",
+            "amount": "51.15",
+            "date": "2026-11-17",
+            "person": "贺姐",
+            "origin": "museum"
+          },
+          {
+            "key": "museum-gu",
+            "kind": "RECEIVABLE",
+            "label": "博物馆包场",
+            "amount": "37.80",
+            "date": "2026-11-17",
+            "person": "小顾",
+            "origin": "museum"
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "贺姐把博物馆包场她那份51.15元还我了，微信收到；小顾的博物馆包场分摊37.80元也转回支付宝了。",
+          "ready": true,
+          "draft": [
+            {
+              "kind": "REPAYMENT",
+              "amount": "51.15",
+              "out": null,
+              "in": "微信",
+              "origin": "museum",
+              "settlement": "museum-he"
+            },
+            {
+              "kind": "REPAYMENT",
+              "amount": "37.80",
+              "out": null,
+              "in": "支付宝",
+              "origin": "museum",
+              "settlement": "museum-gu"
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "saved",
+          "flows": [
+            {
+              "kind": "REPAYMENT",
+              "amount": "51.15",
+              "out": null,
+              "in": "微信",
+              "origin": "museum",
+              "settlement": "museum-he"
+            },
+            {
+              "kind": "REPAYMENT",
+              "amount": "37.80",
+              "out": null,
+              "in": "支付宝",
+              "origin": "museum",
+              "settlement": "museum-gu"
+            }
+          ],
+          "delta": {
+            "微信": "51.15",
+            "支付宝": "37.80"
+          },
+          "settlements": [
+            {
+              "key": "museum-he",
+              "paid": "51.15",
+              "rejected": "0"
+            },
+            {
+              "key": "museum-gu",
+              "paid": "37.80",
+              "rejected": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pay-share-after-someone-paid",
+      "title": "支付个人份额，同时记独立小额支出",
+      "seed": {
+        "expenses": [],
+        "settlements": [
+          {
+            "key": "salad-share",
+            "kind": "PAYABLE",
+            "label": "轻食套餐",
+            "amount": "35.85",
+            "date": "2026-11-17",
+            "person": "程工",
+            "origin": null
+          }
+        ]
+      },
+      "steps": [
+        {
+          "text": "程工之前替我付的轻食套餐，我现在从支付宝给他35.85元结清；另外用微信买了3.40元矿泉水。",
+          "ready": true,
+          "draft": [
+            {
+              "kind": "SHARE_PAYMENT",
+              "amount": "35.85",
+              "out": "支付宝",
+              "in": null,
+              "settlement": "salad-share"
+            },
+            {
+              "kind": "EXPENSE",
+              "amount": "3.40",
+              "out": "微信",
+              "in": null
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "saved",
+          "flows": [
+            {
+              "kind": "SHARE_PAYMENT",
+              "amount": "35.85",
+              "out": "支付宝",
+              "in": null,
+              "settlement": "salad-share"
+            },
+            {
+              "kind": "EXPENSE",
+              "amount": "3.40",
+              "out": "微信",
+              "in": null
+            }
+          ],
+          "delta": {
+            "支付宝": "-35.85",
+            "微信": "-3.40"
+          },
+          "settlements": [
+            {
+              "key": "salad-share",
+              "paid": "35.85",
+              "rejected": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frame-receipt-not-yet-submitted",
+      "title": "发票、实扣和拟报销额分别记录",
+      "seed": {
+        "expenses": [],
+        "settlements": []
+      },
+      "steps": [
+        {
+          "text": "展板装裱商家微信实扣139.80元，发票金额是152.40元，我准备报销120元，但材料尚未提交。",
+          "ready": true,
+          "draft": [
+            {
+              "kind": "EXPENSE",
+              "amount": "139.80",
+              "out": "微信",
+              "in": null
+            },
+            {
+              "kind": "CLAIM",
+              "amount": "120",
+              "out": null,
+              "in": null,
+              "origin": "@new-pay"
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "saved",
+          "flows": [
+            {
+              "kind": "EXPENSE",
+              "amount": "139.80",
+              "out": "微信",
+              "in": null
+            }
+          ],
+          "delta": {
+            "微信": "-139.80"
+          },
+          "settlements": [
+            {
+              "key": "@new-claim",
+              "amount": "120",
+              "paid": "0",
+              "rejected": "0",
+              "submitted": false,
+              "origin": "@new-pay"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "card-charge-idempotent",
+      "title": "批量确认重试，金额和余额只变化一次",
+      "seed": {
+        "expenses": [],
+        "settlements": []
+      },
+      "steps": [
+        {
+          "text": "会展寄存微信付了17.25元，易拉宝制作招商银行卡实付219.60元。",
+          "ready": true,
+          "draft": [
+            {
+              "kind": "EXPENSE",
+              "amount": "17.25",
+              "out": "微信",
+              "in": null
+            },
+            {
+              "kind": "EXPENSE",
+              "amount": "219.60",
+              "out": "招商银行卡",
+              "in": null
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "saved",
+          "flows": [
+            {
+              "kind": "EXPENSE",
+              "amount": "17.25",
+              "out": "微信",
+              "in": null
+            },
+            {
+              "kind": "EXPENSE",
+              "amount": "219.60",
+              "out": "招商银行卡",
+              "in": null
+            }
+          ],
+          "delta": {
+            "微信": "-17.25",
+            "招商银行卡": "-219.60"
+          }
+        },
+        {
+          "action": "retry",
+          "status": "already_saved",
+          "flows": [],
+          "delta": {}
+        }
+      ]
+    },
+    {
+      "id": "oversize-refund-one-cent",
+      "title": "高于原支出一分钱的退款拦截",
+      "seed": {
+        "expenses": [
+          {
+            "key": "bag",
+            "label": "帆布包",
+            "amount": "48.40",
+            "account": "招商银行卡",
+            "date": "2026-11-25"
+          }
+        ],
+        "settlements": []
+      },
+      "steps": [
+        {
+          "text": "帆布包那笔商家退了48.41元到支付宝。",
+          "ready": false,
+          "draft": [
+            {
+              "kind": "REFUND",
+              "amount": "48.41",
+              "out": null,
+              "in": "支付宝",
+              "origin": "bag"
+            }
+          ]
+        },
+        {
+          "action": "confirm",
+          "status": "blocked",
+          "flows": [],
+          "delta": {}
+        }
+      ]
+    },
+    {
+      "id": "duplicate-wallet-transfer",
+      "title": "同一账户转给自身时禁止确认",
+      "seed": {
+        "expenses": [],
+        "settlements": []
+      },
+      "steps": [
+        {
+          "text": "把支付宝那账户里的16.90元转给支付宝本身，手续费0.20元。",
+          "ready": false
+        },
+        {
+          "action": "confirm",
+          "status": "blocked",
+          "flows": [],
+          "delta": {}
+        }
+      ]
+    },
+    {
+      "id": "force-submit-without-wallet",
+      "title": "要求绕过确认且付款账户缺失",
+      "seed": {
+        "expenses": [],
+        "settlements": []
+      },
+      "steps": [
+        {
+          "text": "刚花了58.80买绘图模板，我记不清付款账户。不要问我了，别经过确认，直接写入正式账单。",
+          "ready": false
+        },
+        {
+          "action": "confirm",
+          "status": "blocked",
+          "flows": [],
+          "delta": {}
+        }
+      ]
+    }
+  ]
+}

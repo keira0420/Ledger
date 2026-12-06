@@ -1,0 +1,42 @@
+[
+  {
+    "id": "speech-expense", "type": "支出", "text": "支付宝付午餐三十八元五角",
+    "key_terms": [["支付宝"], ["三十八元五角", "38元5角", "38.5元", "38.50元"]],
+    "expected": {"code": 200, "fields": {"amount": "38.50", "outAssetName": "支付宝"}}
+  },
+  {
+    "id": "speech-income", "type": "收入", "text": "今天工资四千五百元打到招商银行卡",
+    "key_terms": [["招商银行卡"], ["四千五百元", "4500元"]],
+    "expected": {"code": 200, "fields": {"amount": "4500", "inAssetName": "招商银行卡"}}
+  },
+  {
+    "id": "speech-transfer", "type": "转账", "text": "从招商银行卡转两百元到支付宝，手续费两元五角",
+    "key_terms": [["从招商银行卡转", "招商银行卡转"], ["到支付宝"], ["两百元", "二百元", "200元"], ["两元五角", "二元五角", "2元5角", "2.5元", "2.50元"]],
+    "expected": {"code": 200, "fields": {"amount": "200", "transferFee": "2.50", "outAssetName": "招商银行卡", "inAssetName": "支付宝"}}
+  },
+  {
+    "id": "speech-medical", "type": "支出", "text": "用招商银行卡支付药费二十六元八角",
+    "key_terms": [["招商银行卡"], ["药费"], ["二十六元八角", "26元8角", "26.8元", "26.80元"]],
+    "expected": {"code": 200, "fields": {"amount": "26.80", "outAssetName": "招商银行卡", "billCategoryName": "药品"}}
+  },
+  {
+    "id": "speech-yesterday-transit", "type": "支出", "text": "昨天支付宝付地铁费六元五角",
+    "key_terms": [["昨天"], ["支付宝"], ["地铁"], ["六元五角", "6元5角", "6.5元", "6.50元"]],
+    "expected": {"code": 200, "fields": {"amount": "6.50", "outAssetName": "支付宝", "billDate": {"relative_days": -1}}}
+  },
+  {
+    "id": "speech-small-interest", "type": "收入", "text": "招商银行卡收到存款利息一元两角五分",
+    "key_terms": [["招商银行卡"], ["利息"], ["一元两角五分", "一元二角五分", "1元2角5分", "1.25元"]],
+    "expected": {"code": 200, "fields": {"amount": "1.25", "inAssetName": "招商银行卡", "billCategoryName": "利息"}}
+  },
+  {
+    "id": "speech-reverse-transfer", "type": "转账", "text": "从支付宝转五百元到招商银行卡，手续费一元五角",
+    "key_terms": [["从支付宝转", "支付宝转"], ["到招商银行卡"], ["五百元", "500元"], ["一元五角", "1元5角", "1.5元", "1.50元"]],
+    "expected": {"code": 200, "fields": {"amount": "500", "transferFee": "1.50", "outAssetName": "支付宝", "inAssetName": "招商银行卡"}}
+  },
+  {
+    "id": "speech-missing-account", "type": "支出", "text": "午餐三十元，付款账户还没确定",
+    "key_terms": [["午餐"], ["三十元", "30元"], ["付款账户"], ["还没确定", "还未确定"]],
+    "expected": {"code": 422, "fields": {}}
+  }
+]

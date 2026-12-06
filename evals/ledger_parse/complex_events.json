@@ -1,0 +1,49 @@
+{
+  "trip-meals-and-reimbursement": [
+    {"route":"MODEL","ready":false,"events":[{"kind":"EXPENSE","labelContains":"午饭","amount":126,"outAccount":"支付宝","date":"$yesterday"},{"kind":"REPAYMENT","person":"小李","amount":40,"inAccount":"微信","originContains":"午饭","date":"$yesterday"},{"kind":"CLAIM","amount":86,"submitted":true,"originContains":"午饭"},{"kind":"PAYABLE","person":"小王","amount":null}]},
+    {"route":"LOCAL","ready":true,"events":[{"kind":"EXPENSE","labelContains":"午饭","amount":126,"outAccount":"支付宝"},{"kind":"REPAYMENT","person":"小李","amount":40,"inAccount":"微信","originContains":"午饭"},{"kind":"CLAIM","amount":86,"originContains":"午饭"},{"kind":"PAYABLE","person":"小王","amount":45}]}
+  ],
+  "vague-total-and-split-repayments": [
+    {"route":"MODEL","ready":false,"events":[{"kind":"EXPENSE","labelContains":"午饭","amount":null,"outAccount":"支付宝"},{"kind":"REPAYMENT","person":"小李","amount":20,"inAccount":"支付宝","originContains":"午饭"},{"kind":"RECEIVABLE","person":"小李","amount":15,"originContains":"午饭"},{"kind":"RECEIVABLE","person":"小周","amount":20,"originContains":"午饭"}]},
+    {"route":"MODEL","ready":true,"events":[{"kind":"EXPENSE","labelContains":"午饭","amount":78,"outAccount":"支付宝"},{"kind":"REPAYMENT","person":"小李","amount":20,"inAccount":"支付宝","originContains":"午饭"},{"kind":"REPAYMENT","person":"小李","amount":15,"inAccount":"支付宝","originContains":"午饭"},{"kind":"RECEIVABLE","person":"小周","amount":20,"originContains":"午饭"}]}
+  ],
+  "colleague-paid-then-user-settles": [
+    {"route":"LOCAL","ready":false,"pendingCount":1,"events":[]},
+    {"route":"MODEL","ready":true,"events":[{"kind":"SHARE_PAYMENT","person":"小王","amount":42,"outAccount":"微信","targetContains":"晚饭"}]}
+  ],
+  "ambiguous-trip-reference": [
+    {"route":"MODEL","ready":false,"candidateCount":2,"events":[{"kind":"REIMBURSEMENT","amount":86,"inAccount":"招商银行卡"}]},
+    {"route":"MODEL","ready":true,"events":[{"kind":"REIMBURSEMENT","amount":86,"inAccount":"招商银行卡","targetContains":"杭州"}]}
+  ],
+  "partial-company-payment-and-rejection": [
+    {"route":"MODEL","ready":true,"events":[{"kind":"REIMBURSEMENT","amount":60,"inAccount":"招商银行卡","targetContains":"打车"}]},
+    {"route":"MODEL","ready":true,"events":[{"kind":"REJECTION","amount":26,"targetContains":"打车"}]}
+  ],
+  "merchant-refund-and-coworker-repayment": [
+    {"route":"MODEL","ready":true,"source":"refund-origin","events":[{"kind":"REFUND","amount":50,"inAccount":"支付宝","targetContains":"火车票"},{"kind":"REPAYMENT","person":"小李","amount":40,"inAccount":"微信","targetContains":"午饭"}]},
+    {"route":"MODEL","ready":true,"events":[{"kind":"REFUND","amount":50,"inAccount":"支付宝","targetContains":"火车票"},{"kind":"REPAYMENT","person":"小李","amount":40,"inAccount":"微信","targetContains":"午饭"}]}
+  ],
+  "own-transfer-and-third-party-repayment": [
+    {"route":"MODEL","ready":true,"source":"transfer-fee","events":[{"kind":"TRANSFER","amount":200,"fee":2.50,"outAccount":"招商银行卡","inAccount":"支付宝"},{"kind":"REPAYMENT","person":"小张","amount":30,"inAccount":"微信","targetContains":"车费"}]}
+  ],
+  "invoice-face-value-vs-paid": [
+    {"route":"MODEL","events":[{"kind":"EXPENSE","labelContains":"酒店","amount":480,"invoiceAmount":500,"outAccount":"招商银行卡"},{"kind":"CLAIM","amount":400,"submitted":false,"originContains":"酒店"}]},
+    {"route":"LOCAL","ready":true,"events":[{"kind":"EXPENSE","labelContains":"酒店","amount":480,"invoiceAmount":500,"outAccount":"招商银行卡","date":"$today"},{"kind":"CLAIM","amount":400,"submitted":false,"originContains":"酒店"}]}
+  ],
+  "correct-one-meal-and-change-payer": [
+    {"route":"MODEL","ready":true,"events":[{"kind":"EXPENSE","labelContains":"午饭","amount":86,"outAccount":"微信"},{"kind":"EXPENSE","labelContains":"晚饭","amount":52,"outAccount":"支付宝"}]},
+    {"route":"MODEL","ready":true,"events":[{"kind":"EXPENSE","labelContains":"午饭","amount":68,"outAccount":"微信"}]}
+  ],
+  "unknown-company-policy-preserves-drafts": [
+    {"route":"MODEL","ready":false,"events":[{"kind":"EXPENSE","labelContains":"打车","amount":40,"outAccount":"支付宝"},{"kind":"EXPENSE","labelContains":"酒店","amount":380,"outAccount":null}]},
+    {"route":"LOCAL","ready":false,"source":null,"events":[{"kind":"EXPENSE","labelContains":"打车","amount":40,"outAccount":"支付宝"},{"kind":"EXPENSE","labelContains":"酒店","amount":380,"outAccount":null}]},
+    {"route":"LOCAL","ready":true,"events":[{"kind":"EXPENSE","labelContains":"打车","amount":40,"outAccount":"支付宝"},{"kind":"EXPENSE","labelContains":"酒店","amount":380,"outAccount":"招商银行卡"}]}
+  ],
+  "duplicate-confirm-after-response-loss": [
+    {"route":"MODEL","ready":true,"events":[{"kind":"EXPENSE","labelContains":"午饭","amount":60,"outAccount":"支付宝"},{"kind":"REPAYMENT","person":"小李","amount":20,"inAccount":"微信","originContains":"午饭"}]}
+  ],
+  "reimbursement-lookup-timeout": [
+    {"route":"MODEL","ready":false,"tool":"LOOKUP_TIMEOUT","events":[{"kind":"REIMBURSEMENT","amount":180,"inAccount":"招商银行卡"}]},
+    {"route":"LOCAL","ready":true,"events":[{"kind":"REIMBURSEMENT","amount":180,"inAccount":"招商银行卡","targetContains":"高铁"}]}
+  ]
+}

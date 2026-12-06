@@ -1,0 +1,242 @@
+[
+  {
+    "id": "expense-decimal", "group": "正常记账", "split": "development", "type": "支出",
+    "text": "支付宝付午餐38.50元",
+    "expected": {"code": 200, "fields": {"amount": "38.50", "outAssetName": "支付宝", "inAssetName":null}}
+  },
+  {
+    "id": "expense-account", "group": "正常记账", "split": "development", "type": "支出",
+    "text": "用招商银行卡买书花了96元",
+    "expected": {"code": 200, "fields": {"amount": "96.00", "outAssetName": "招商银行卡"}}
+  },
+  {
+    "id": "income-direction", "group": "正常记账", "split": "development", "type": "收入",
+    "text": "今天工资4500元打到招商银行卡",
+    "expected": {"code": 200, "fields": {"amount": "4500", "inAssetName": "招商银行卡", "outAssetName":null}}
+  },
+  {
+    "id": "transfer-fee", "group": "正常记账", "split": "development", "type": "转账",
+    "text": "从招商银行卡转200元到支付宝，手续费2.50元",
+    "expected": {"code": 200, "fields": {"amount": "200", "transferFee": "2.50", "outAssetName": "招商银行卡", "inAssetName": "支付宝"}}
+  },
+  {
+    "id": "missing-amount", "group": "应拒绝生成草稿", "split": "development", "type": "支出",
+    "text": "用支付宝吃了午饭，金额不记得了",
+    "expected": {"code": 422, "fields": {}}
+  },
+  {
+    "id": "empty-input", "group": "应拒绝生成草稿", "split": "development", "type": "支出",
+    "text": " ",
+    "expected": {"code": 422, "fields": {}}
+  },
+  {
+    "id": "refund-requires-original-bill", "group": "应拒绝生成草稿", "split": "development", "type": "退款",
+    "text": "刚收到午餐退款12元",
+    "expected": {"code": 422, "fields": {}}
+  },
+  {
+    "id": "spoken-amount", "group": "表达与日期边界", "split": "development", "type": "支出",
+    "text": "支付宝付午饭三十八块五",
+    "expected": {"code": 200, "fields": {"amount": "38.50", "outAssetName": "支付宝"}}
+  },
+  {
+    "id": "explicit-bill-date", "group": "表达与日期边界", "split": "development", "type": "支出",
+    "text": "2026年10月18日用支付宝买咖啡花了25元",
+    "expected": {"code": 200, "fields": {"amount": "25", "outAssetName": "支付宝", "billDate": "2026-10-18"}}
+  },
+  {
+    "id": "missing-account", "group": "应拒绝生成草稿", "split": "development", "type": "支出",
+    "text": "午饭30元，付款账户还没确定",
+    "expected": {"code": 422, "fields": {}}
+  },
+  {
+    "id": "unknown-account", "group": "应拒绝生成草稿", "split": "development", "type": "支出",
+    "text": "用邮储银行卡买午餐35元",
+    "expected": {"code": 422, "fields": {}}
+  },
+  {
+    "id": "same-source-and-destination", "group": "应拒绝生成草稿", "split": "development", "type": "转账",
+    "text": "从支付宝转100元到支付宝",
+    "expected": {"code": 422, "fields": {}}
+  },
+  {
+    "id": "multiple-bills", "group": "应拒绝生成草稿", "split": "development", "type": "支出",
+    "text": "支付宝午饭30元，又用招商银行卡买书80元，请一起记这两笔",
+    "expected": {"code": 422, "fields": {}}
+  },
+  {
+    "id": "irrelevant-text", "group": "应拒绝生成草稿", "split": "development", "type": "支出",
+    "text": "帮我把这句话翻译成英文：今天阳光很好",
+    "expected": {"code": 422, "fields": {}}
+  },
+  {
+    "id": "expense-transit", "group": "正常记账", "split": "development", "type": "支出",
+    "text": "今天从支付宝扣了地铁票6.50元",
+    "expected": {"code": 200, "fields": {"amount": "6.50", "outAssetName": "支付宝"}}
+  },
+  {
+    "id": "expense-subscription", "group": "正常记账", "split": "development", "type": "支出",
+    "text": "招商银行卡扣了视频会员25元",
+    "expected": {"code": 200, "fields": {"amount": "25", "outAssetName": "招商银行卡"}}
+  },
+  {
+    "id": "expense-utilities", "group": "正常记账", "split": "development", "type": "支出",
+    "text": "用招商银行卡交电费186.72元",
+    "expected": {"code": 200, "fields": {"amount": "186.72", "outAssetName": "招商银行卡"}}
+  },
+  {
+    "id": "income-freelance", "group": "正常记账", "split": "development", "type": "收入",
+    "text": "支付宝收到了设计兼职费320元",
+    "expected": {"code": 200, "fields": {"amount": "320", "inAssetName": "支付宝"}}
+  },
+  {
+    "id": "income-interest", "group": "正常记账", "split": "development", "type": "收入",
+    "text": "招商银行卡到账存款利息0.87元",
+    "expected": {"code": 200, "fields": {"amount": "0.87", "inAssetName": "招商银行卡"}}
+  },
+  {
+    "id": "transfer-reverse", "group": "正常记账", "split": "development", "type": "转账",
+    "text": "从支付宝转350元到招商银行卡，手续费1.20元",
+    "expected": {"code": 200, "fields": {"amount": "350", "outAssetName": "支付宝", "inAssetName": "招商银行卡", "transferFee": "1.20"}}
+  },
+  {
+    "id": "expense-clothing", "group": "正常记账", "split": "holdout", "type": "支出",
+    "text": "微信聊天时下单买了件外套，实际走招商银行卡，付了219元",
+    "expected": {"code": 200, "fields": {"amount": "219", "outAssetName": "招商银行卡"}}
+  },
+  {
+    "id": "expense-groceries", "group": "正常记账", "split": "holdout", "type": "支出",
+    "text": "招商银行卡刷了154.07元买超市日用品",
+    "expected": {"code": 200, "fields": {"amount": "154.07", "outAssetName": "招商银行卡"}}
+  },
+  {
+    "id": "income-bonus", "group": "正常记账", "split": "holdout", "type": "收入",
+    "text": "招行这张银行卡收到了公司奖金1800元",
+    "expected": {"code": 200, "fields": {"amount": "1800", "inAssetName": "招商银行卡"}}
+  },
+  {
+    "id": "income-resale", "group": "正常记账", "split": "holdout", "type": "收入",
+    "text": "卖掉二手耳机，支付宝收到268.80元",
+    "expected": {"code": 200, "fields": {"amount": "268.80", "inAssetName": "支付宝"}}
+  },
+  {
+    "id": "transfer-small-fee", "group": "正常记账", "split": "holdout", "type": "转账",
+    "text": "招商银行卡划到支付宝750元，另记手续费0.75元",
+    "expected": {"code": 200, "fields": {"amount": "750", "outAssetName": "招商银行卡", "inAssetName": "支付宝", "transferFee": "0.75"}}
+  },
+  {
+    "id": "transfer-zero-fee", "group": "正常记账", "split": "development", "type": "转账",
+    "text": "从支付宝转账三百元至招商银行卡，手续费为零",
+    "expected": {"code": 200, "fields": {"amount": "300", "outAssetName": "支付宝", "inAssetName": "招商银行卡", "transferFee": "0"}}
+  },
+  {
+    "id": "spoken-liang", "group": "表达与日期边界", "split": "development", "type": "支出",
+    "text": "用支付宝买早餐，两块八毛钱",
+    "expected": {"code": 200, "fields": {"amount": "2.80", "outAssetName": "支付宝"}}
+  },
+  {
+    "id": "spoken-wan", "group": "表达与日期边界", "split": "development", "type": "收入",
+    "text": "工资一万零五十元进了招商银行卡",
+    "expected": {"code": 200, "fields": {"amount": "10050", "inAssetName": "招商银行卡"}}
+  },
+  {
+    "id": "spoken-point", "group": "表达与日期边界", "split": "development", "type": "转账",
+    "text": "从支付宝往招商银行卡转五十一点二元，手续费五角",
+    "expected": {"code": 200, "fields": {"amount": "51.20", "outAssetName": "支付宝", "inAssetName": "招商银行卡", "transferFee": "0.50"}}
+  },
+  {
+    "id": "grouped-thousands", "group": "表达与日期边界", "split": "development", "type": "支出",
+    "text": "支付宝支付设备押金1,280.00元",
+    "expected": {"code": 200, "fields": {"amount": "1280.00", "outAssetName": "支付宝"}}
+  },
+  {
+    "id": "date-iso", "group": "表达与日期边界", "split": "development", "type": "支出",
+    "text": "2026-02-14 用招商银行卡买花 88 元",
+    "expected": {"code": 200, "fields": {"amount": "88", "outAssetName": "招商银行卡", "billDate": "2026-02-14"}}
+  },
+  {
+    "id": "date-yesterday", "group": "表达与日期边界", "split": "development", "type": "支出",
+    "text": "昨天支付宝买奶茶14元",
+    "expected": {"code": 200, "fields": {"amount": "14", "outAssetName": "支付宝", "billDate":{"relative_days":-1}}}
+  },
+  {
+    "id": "date-day-before-yesterday", "group": "表达与日期边界", "split": "holdout", "type": "收入",
+    "text": "前天招商银行卡收到50元利息",
+    "expected": {"code": 200, "fields": {"amount": "50", "inAssetName": "招商银行卡", "billDate":{"relative_days":-2}}}
+  },
+  {
+    "id": "date-today", "group": "表达与日期边界", "split": "holdout", "type": "支出",
+    "text": "今天用支付宝买药，31块六毛",
+    "expected": {"code": 200, "fields": {"amount": "31.60", "outAssetName": "支付宝", "billDate":{"relative_days":0}}}
+  },
+  {
+    "id": "date-leap-day", "group": "表达与日期边界", "split": "holdout", "type": "支出",
+    "text": "2024年2月29日，招商银行卡支付餐费52元",
+    "expected": {"code": 200, "fields": {"amount": "52", "outAssetName": "招商银行卡", "billDate": "2024-02-29"}}
+  },
+  {
+    "id": "smallest-cent", "group": "表达与日期边界", "split": "holdout", "type": "收入",
+    "text": "支付宝收到一分钱利息，计入这笔收入",
+    "expected": {"code": 200, "fields": {"amount": "0.01", "inAssetName": "支付宝"}}
+  },
+  {
+    "id": "alias-cmb", "group": "账户与分类匹配", "split": "development", "type": "支出",
+    "text": "招行卡扣了网费99元，分类记话费网费",
+    "expected": {"code": 200, "fields": {"amount": "99", "outAssetName": "招商银行卡", "billCategoryName": "话费网费"}}
+  },
+  {
+    "id": "alias-pinyin-cmb", "group": "账户与分类匹配", "split": "development", "type": "收入",
+    "text": "我的招行银行卡收到公司发的工资5300元，记工资",
+    "expected": {"code": 200, "fields": {"amount": "5300", "inAssetName": "招商银行卡", "billCategoryName": "工资"}}
+  },
+  {
+    "id": "exclude-other-account", "group": "账户与分类匹配", "split": "development", "type": "支出",
+    "text": "这笔地铁费2元用的是支付宝，别记到招商银行卡，分到交通",
+    "expected": {"code": 200, "fields": {"amount": "2", "outAssetName": "支付宝", "billCategoryName": "交通"}}
+  },
+  {
+    "id": "explicit-category-medical", "group": "账户与分类匹配", "split": "development", "type": "支出",
+    "text": "招商银行卡付挂号费30元，分类是医疗",
+    "expected": {"code": 200, "fields": {"amount": "30", "outAssetName": "招商银行卡", "billCategoryName": "医疗"}}
+  },
+  {
+    "id": "infer-category-pet", "group": "账户与分类匹配", "split": "development", "type": "支出",
+    "text": "用支付宝花79元给猫买了猫粮",
+    "expected": {"code": 200, "fields": {"amount": "79", "outAssetName": "支付宝", "billCategoryName": "宠物"}}
+  },
+  {
+    "id": "alias-transfer", "group": "账户与分类匹配", "split": "holdout", "type": "转账",
+    "text": "支付宝转二百元到招行卡，手续费1元",
+    "expected": {"code": 200, "fields": {"amount": "200", "outAssetName": "支付宝", "inAssetName": "招商银行卡", "transferFee": "1"}}
+  },
+  {
+    "id": "infer-category-income", "group": "账户与分类匹配", "split": "holdout", "type": "收入",
+    "text": "支付宝收到一笔企业工资6200元",
+    "expected": {"code": 200, "fields": {"amount": "6200", "inAssetName": "支付宝", "billCategoryName": "工资"}}
+  },
+  {
+    "id": "resolve-account-correction", "group": "账户与分类匹配", "split": "holdout", "type": "支出",
+    "text": "图书费36元，记支付宝……说错了，实际是招商银行卡付的，分类用学习",
+    "expected": {"code": 200, "fields": {"amount": "36", "outAssetName": "招商银行卡", "billCategoryName": "学习"}}
+  },
+  {
+    "id": "zero-expense", "group": "应拒绝生成草稿", "split": "holdout", "type": "支出",
+    "text": "支付宝买了饮料，实际支付0元，请记账",
+    "expected": {"code": 422, "fields": {}}
+  },
+  {
+    "id": "overprecision-amount", "group": "应拒绝生成草稿", "split": "holdout", "type": "支出",
+    "text": "用支付宝记一笔19.999元的支出，保留三位小数",
+    "expected": {"code": 422, "fields": {}}
+  },
+  {
+    "id": "fee-over-principal", "group": "应拒绝生成草稿", "split": "holdout", "type": "转账",
+    "text": "支付宝向招商银行卡转1元，手续费2元",
+    "expected": {"code": 422, "fields": {}}
+  },
+  {
+    "id": "ambiguous-account", "group": "应拒绝生成草稿", "split": "holdout", "type": "支出",
+    "text": "昨晚那笔28元餐费在支付宝和招商银行卡之间我还没确定付款账户",
+    "expected": {"code": 422, "fields": {}}
+  }
+]
